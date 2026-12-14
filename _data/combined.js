@@ -33,19 +33,16 @@ module.exports = async function() {
   const musicPosts = simplifyDescriptions(await fetchRSSFeed("https://mastodon.social/@TomsMusic.rss", 'music'));
   //console.log(microblogPosts.posts);
   //console.log(bookmarks);
-  const garminActivities = await getGarminActivities();
-  const garminRuns = garminActivities.garminRuns
-  const garminBiking = garminActivities.garminBiking
-  const garminWalking = garminActivities.garminWalking
+  //const garminActivities = await getGarminActivities();
+  //const garminRuns = garminActivities.garminRuns
+  //const garminBiking = garminActivities.garminBiking
+  //const garminWalking = garminActivities.garminWalking
 
-  const combined = [...githubActivities, ...microblogPosts.posts, ...pixelfedPosts.posts, ...garminRuns, ...garminBiking, ...musicPosts.posts, ...garminWalking, ...bookmarks.bookmarks]
+  const combined = [...githubActivities, ...microblogPosts.posts, ...pixelfedPosts.posts, ...musicPosts.posts,...bookmarks.bookmarks]
   const feed = sortFeeds(combined);
 
   return {
     combinedActivities: feed,
-    garminRuns: garminRuns,
-    garminBiking: garminBiking,
-    garminWalking: garminWalking,
     githubActivities: githubActivities,
     bookmarks: bookmarks,
   };
