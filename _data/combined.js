@@ -1,6 +1,6 @@
 const fetchRSSFeed = require('./feeds');
 const getGithubActivities = require('./github')
-const getGarminActivities = require('./garmin');
+// const getGarminActivities = require('./garmin');
 const getBookmarks = require('./bookmarks');
 
 function sortFeeds(feed) {
