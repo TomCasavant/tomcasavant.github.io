@@ -16,6 +16,7 @@ const GCClient = new GarminConnect({
 
 // Function to fetch recent activities
 async function fetchActivities() {
+	  return;
     console.log("Fetching Garmin activities");
     try {
         // Login to Garmin Connect
