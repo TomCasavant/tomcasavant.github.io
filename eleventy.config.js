@@ -17,7 +17,7 @@ const dynamicImport = async (pkg) =>
 module.exports = async function (eleventyConfig) {
 
   const { HtmlBasePlugin } = await import("@11ty/eleventy");
-  
+
   // Passthrough copies
   eleventyConfig.addPassthroughCopy({
     "./public/": "/",
@@ -89,7 +89,7 @@ module.exports = async function (eleventyConfig) {
     items.forEach(item => console.log(item.inputPath));
     return items;
   });
-  
+
   // Copy CSS files to output
   eleventyConfig.addPassthroughCopy("public/styles");
 
@@ -122,21 +122,8 @@ module.exports = async function (eleventyConfig) {
     dynamicImport("eleventy-google-fonts"),
   ]);
 
-  eleventyConfig.addPlugin(pluginRss, {
-    type: "atom",
-    outputPath: "/blog.xml",
-    collection: { name: "posts", limit: 0 },
-    metadata: {
-      language: "en",
-      title: "Tom Casavant",
-      subtitle: "Blog about things.",
-      base: "https://tomcasavant.com/",
-      author: {
-        name: "Tom Casavant",
-        email: "tfcasavant@gmail.com",
-      },
-    },
-  });
+  // Filters for the feed templates (feed.xml and blog.xml)
+  eleventyConfig.addPlugin(pluginRss);
 
   eleventyConfig.addPlugin(pluginSyntaxHighlight, {
     preAttributes: { tabindex: 0 },
