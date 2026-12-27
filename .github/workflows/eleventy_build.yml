@@ -37,7 +37,7 @@ jobs:
       - run: npm ci
   
       - name: Run Eleventy with timeout
-        run: timeout 5m npx @11ty/eleventy --quiet || true
+        run: timeout 5m npx @11ty/eleventy --quiet
   
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v3
