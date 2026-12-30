@@ -43,7 +43,7 @@
 		"eleventy-google-fonts": "^0.1.0",
 		"garmin-connect": "^1.6.2",
 		"luxon": "^3.7.2",
-		"markdown-it-anchor": "^10.1.0",
+		"markdown-it-anchor": "^10.1.1",
 		"moment-timezone": "^0.6.6",
 		"node-fetch": "^3.3.2",
 		"sanitize-html": "^2.19.0",
